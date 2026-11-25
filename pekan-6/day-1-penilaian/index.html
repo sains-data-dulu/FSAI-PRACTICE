@@ -158,9 +158,13 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   .facts{grid-template-columns:1fr 1fr 1fr;gap:8px}
   .fact{padding:10px 12px}.fact b{font-size:20px}.fact span{font-size:12px}
   .card{padding:24px 20px}
-  .brand .txt span{display:none}
-  .brand .logo{height:26px}
-  .who b{max-width:120px}
+  .brand .txt,.brand .sep{display:none}
+  .brand .logo{height:24px}
+  .site-head .wrap{flex-wrap:nowrap;min-height:58px;gap:10px}
+  .role{display:none}
+  .who{gap:8px;font-size:13.5px}
+  .who b{max-width:150px}
+  .btn-ghost{padding:7px 12px;font-size:13.5px}
   .band .wrap{padding-top:26px;padding-bottom:76px}
   .exams{grid-template-columns:1fr 1fr}
   .exam .sc{font-size:22px}
@@ -177,7 +181,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 <section id="login" class="deep">
   <div class="top"><div class="wrap" style="display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap">
     <span class="logo on-dark" role="img" aria-label="datAIsolv"></span>
-    <a class="back hidden" id="home1" href="../../index.html#pekan6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Beranda pelatihan</a>
+    <a class="back hidden" id="home1" href="../../index.html#ujian"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Beranda pelatihan</a>
   </div></div>
   <div class="center"><div class="wrap">
     <div class="login-grid">
@@ -186,7 +190,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
         <h1>Hasil ujian &amp; <span class="grad">umpan balik personal</span></h1>
         <p class="lead">Lihat nilai setiap simulasi ujian, profil tujuh kompetensi, dan langkah perbaikan yang disusun khusus dari jawaban Anda.</p>
         <div class="facts">
-          <div class="fact"><b>4</b><span>sesi ujian</span></div>
+          <div class="fact"><b>5</b><span>sesi ujian</span></div>
           <div class="fact"><b>7</b><span>kompetensi</span></div>
           <div class="fact"><b>70</b><span>nilai KKM</span></div>
         </div>
@@ -212,7 +216,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 <!-- ===================== APLIKASI ===================== -->
 <section id="app" class="hidden">
   <header class="site-head"><div class="wrap">
-    <a class="brand" id="home2" href="../../index.html#pekan6"><span class="logo" role="img" aria-label="datAIsolv"></span><span class="sep" aria-hidden="true"></span><span class="txt"><b>Hasil Ujian</b><span>Pekan 6 · BPJS Data Analytics Training</span></span></a>
+    <a class="brand" id="home2" href="../../index.html#ujian"><span class="logo" role="img" aria-label="datAIsolv"></span><span class="sep" aria-hidden="true"></span><span class="txt"><b>Hasil Ujian</b><span>Pekan 6 · BPJS Data Analytics Training</span></span></a>
     <span class="who"><span class="role" id="role"></span><b id="name"></b><button class="btn btn-ghost" id="out" type="button">Keluar</button></span>
   </div></header>
 
@@ -239,9 +243,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   //   Web-page/Pekan 6 - .../index.html            -> ../index.html
   //   Web-page/05 situs-github/index.html          -> ../index.html
   const path = decodeURIComponent(location.pathname);
-  const home = /\/pekan-6\/[^/]+\/[^/]*$/i.test(path) ? "../../index.html#pekan6"
-             : /\/pekan 6[^/]*\/[^/]*$/i.test(path) ? "../index.html#pekan6"
-             : /\/web-page\/05 situs-github\/[^/]*$/i.test(path) ? "../index.html#pekan6" : "";
+  const home = /\/pekan-6\/[^/]+\/[^/]*$/i.test(path) ? "../../index.html#ujian"
+             : /\/pekan 6[^/]*\/[^/]*$/i.test(path) ? "../index.html#ujian"
+             : /\/web-page\/05 situs-github\/[^/]*$/i.test(path) ? "../index.html#ujian" : "";
   if (home) { $("home1").href = home; $("home2").href = home; $("home1").classList.remove("hidden"); }
   else { $("home2").removeAttribute("href"); }
 
@@ -387,7 +391,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   .hero b{color:#fff}
   .big{font-size:52px!important;font-weight:800!important;line-height:1;letter-spacing:-.02em}
   .pred{font-size:20px!important;font-weight:800!important;margin-bottom:4px}
-  .lulus{font-size:12px!important;font-weight:800;letter-spacing:.05em;padding:4px 11px!important;border-radius:999px!important}
+  .lulus{font-size:12px!important;font-weight:800;letter-spacing:.05em;padding:4px 11px!important;border-radius:999px!important;display:inline-block;white-space:nowrap}
   .lulus.ya{background:#9EF0D2!important;color:#06342A!important}
   .lulus.tidak{background:#FFD3CF!important;color:#6B1410!important}
   table{border-collapse:separate!important;border-spacing:0;width:100%;font-size:14px;border:1px solid var(--line);border-radius:14px;overflow:hidden;margin:8px 0}
@@ -429,12 +433,24 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     return { score: big ? big.textContent.trim() : "", pass: lul ? lul.classList.contains("ya") : null };
   }
 
+  // Di iframe srcdoc, tautan "#..." dibaca relatif ke alamat halaman induk, sehingga klik "Ringkasan kelas"
+  // memuat ulang seluruh situs (login/beranda) di dalam iframe. Skrip ini menjaga navigasi tetap di dalam dokumen:
+  // tautan "#..." hanya mengubah hash (memicu hashchange), tautan luar dibuka di tab baru.
+  const JANGKAR = "<scr" + "ipt>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;" +
+    "var h=a.getAttribute('href');if(h.charAt(0)==='#'){e.preventDefault();if(h.length>1){if(location.hash!==h)location.hash=h;" +
+    "else window.dispatchEvent(new HashChangeEvent('hashchange'));var t=document.getElementById(h.slice(1));if(t&&t.scrollIntoView)t.scrollIntoView();}}" +
+    "else if(!/^javascript:/i.test(h)){a.target='_blank';a.rel='noopener';}},true);</scr" + "ipt>";
+  function jangkar(html) {
+    const i = html.search(/<\/body>/i);
+    return i < 0 ? html + JANGKAR : html.slice(0, i) + JANGKAR + html.slice(i);
+  }
+
   function frame(html, report) {
     if (ro) { ro.disconnect(); ro = null; }
     $("main").innerHTML = "";
     const v = document.createElement("div"); v.className = "viewer" + (report ? "" : " fixed");
     // srcdoc: dokumen laporan satu origin dengan halaman ini (juga saat dibuka dari folder/file://)
-    const f = document.createElement("iframe"); f.srcdoc = report ? themed(html) : html; f.title = "Laporan";
+    const f = document.createElement("iframe"); f.srcdoc = jangkar(report ? themed(html) : html); f.title = "Laporan";
     v.appendChild(f); $("main").appendChild(v);
     if (report) {
       // Tinggi iframe mengikuti isi laporan, sehingga halaman bergulir seperti satu dokumen.
@@ -495,7 +511,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
       '<div class="okmsg hidden" id="okmsg" role="status"></div>' +
       '<ol class="steps"><li>Centang periode yang boleh dilihat peserta, lalu klik <b>Unduh rilis.js</b>.</li>' +
       '<li>Di repositori GitHub, buka folder <b>data</b> → <i>Add file</i> → <i>Upload files</i>, unggah <b>rilis.js</b> yang baru (menimpa yang lama), lalu <i>Commit</i>.</li>' +
-      '<li>Simpan juga salinannya ke folder <b>05 situs-github/data</b> di laptop supaya pilihan ini terbawa saat situs dibangun ulang.</li>' +
+      '<li>Simpan juga salinannya ke folder <b>05 situs-github/data</b> (dan <b>web/pekan-6/day-1-penilaian/data</b>) di laptop supaya pilihan ini terbawa saat situs dibangun ulang.</li>' +
       '<li>Tunggu 1–2 menit, lalu muat ulang situs. Status di halaman ini akan ikut berubah.</li></ol>';
     const list = w.querySelector("#plist");
     function render() {
